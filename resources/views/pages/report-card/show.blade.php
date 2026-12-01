@@ -42,6 +42,9 @@
                         <dd class="text-2xl font-semibold">
                             {{ $reportCardSnapshot->average_percentage === null ? '—' : number_format($reportCardSnapshot->average_percentage, 2).'%' }}
                         </dd>
+                        @if ($reportCardSnapshot->average_percentage !== null)
+                            <p class="mt-1 text-sm font-medium">PLE grade {{ app(\App\Services\Gradebook\UgandaPleGrading::class)->gradeForPercentage((float) $reportCardSnapshot->average_percentage) }}</p>
+                        @endif
                         <p class="mt-1 text-xs text-muted-foreground">Average across the subjects below</p>
                     </div>
                     <div class="rounded-lg border p-4">
