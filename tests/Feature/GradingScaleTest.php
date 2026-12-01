@@ -17,6 +17,7 @@ use App\Models\GradingScaleOption;
 use App\Models\School;
 use App\Models\StudentRecord;
 use App\Models\Subject;
+use App\Services\Gradebook\UgandaPleGrading;
 use App\Traits\FeatureTestTrait;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
@@ -54,6 +55,36 @@ class GradingScaleTest extends TestCase
         $this->assertTrue($scale->is_active);
         $this->assertSame(['Excellent', 'Secure', 'Developing'], $scale->options()->pluck('label')->all());
         $this->assertSame([5.0, 3.0, 1.0], $scale->options()->pluck('points')->map(fn ($points): float => (float) $points)->all());
+    }
+
+    public function test_a_school_can_start_from_the_uganda_ple_grades(): void
+    {
+        $this->authorized_user(['manage grading scale']);
+
+        Livewire::test(GradingScaleManager::class)
+            ->call('startCreatingPleScale')
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $scale = GradingScale::query()->inSchool()->firstOrFail();
+        $this->assertSame(['D1', 'D2', 'C3', 'C4', 'C5', 'C6', 'P7', 'P8', 'F9'], $scale->options()->pluck('label')->all());
+        $this->assertSame(GradingScaleType::Percentage, $scale->scale_type);
+    }
+
+    public function test_ple_grades_aggregates_and_divisions(): void
+    {
+        $ple = new UgandaPleGrading;
+
+        $this->assertSame('D1', $ple->gradeForPercentage(95));
+        $this->assertSame('C5', $ple->gradeForPercentage(57));
+        $this->assertSame('P8', $ple->gradeForPercentage(40));
+        $this->assertSame('F9', $ple->gradeForPercentage(39.9));
+        $this->assertSame('Division 1', $ple->divisionForGrades(['D1', 'D1', 'D2', 'C3']));
+        $this->assertSame('Division 2', $ple->divisionForGrades(['C4', 'C5', 'C6', 'P7']));
+        $this->assertSame('Division 3', $ple->divisionForAggregate(29));
+        $this->assertSame('Division 4', $ple->divisionForAggregate(34));
+        $this->assertSame('U', $ple->divisionForGrades(['F9', 'F9', 'F9', 'F9']));
+        $this->assertSame('X', $ple->divisionForGrades(['D1', 'D1', 'D1', null]));
     }
 
     public function test_scale_options_must_make_a_scale_teachers_can_mark_with(): void

@@ -17,9 +17,12 @@
     @endphp
 
     @if (!$isEditing)
-        <div>
+        <div class="flex flex-wrap gap-2">
             <april:button type="button" variant="outline" class="h-11 select-none" wire:click="startCreating">
                 <x-lucide-plus class="mr-2 size-4" aria-hidden="true" />Create a grading scale
+            </april:button>
+            <april:button type="button" variant="outline" class="h-11 select-none" wire:click="startCreatingPleScale">
+                Start from Uganda PLE grades (D1-F9)
             </april:button>
         </div>
     @else

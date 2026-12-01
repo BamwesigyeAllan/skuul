@@ -7,6 +7,7 @@ use App\Enums\GradingScaleType;
 use App\Exceptions\InvalidValueException;
 use App\Livewire\Concerns\DispatchesStatusNotifications;
 use App\Models\GradingScale;
+use App\Services\Gradebook\UgandaPleGrading;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -58,6 +59,16 @@ class GradingScaleManager extends Component
         $this->isEditing = true;
         $this->scaleType = GradingScaleType::Percentage->value;
         $this->options = array_fill(0, 3, ['id' => null, 'label' => '', 'points' => '']);
+    }
+
+    public function startCreatingPleScale(UgandaPleGrading $ple): void
+    {
+        $this->startCreating();
+
+        $this->name = UgandaPleGrading::SCALE_NAME;
+        $this->description = 'Uganda Primary Leaving Examination grades. Aggregates run from 1 (D1) to 9 (F9); four subjects add up to Division 1 (4-12), 2 (13-23), 3 (24-29), 4 (30-34) or U (35-36).';
+        $this->scaleType = GradingScaleType::Percentage->value;
+        $this->options = $ple->scaleOptions();
     }
 
     public function startChanging(int $scaleId, SaveGradingScale $saveGradingScale): void
