@@ -51,22 +51,26 @@
 
     @if ($visibleSnapshotStats->isNotEmpty() || $showCampuses)
         <section aria-label="School snapshot">
-            <dl class="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 xl:grid-cols-7">
+            <dl class="grid grid-cols-2 gap-4 sm:grid-cols-4 xl:grid-cols-7">
                 @if ($showCampuses && $canOpenOrganization)
-                    <a id="organization-campuses" href="{{ route('organizations.show', $organization) }}" class="group flex min-h-11 select-none flex-col-reverse justify-end">
+                    <a id="organization-campuses" href="{{ route('organizations.show', $organization) }}" class="group flex min-h-11 select-none flex-col-reverse justify-end rounded-lg border border-t-4 border-t-[#1e3a8a] bg-card p-4 text-center shadow-sm">
                         <dt class="truncate text-sm text-muted-foreground group-hover:text-foreground">Campuses</dt>
-                        <dd class="text-2xl font-semibold tabular-nums">{{ number_format($organizationSchools) }}</dd>
+                        <dd class="text-2xl font-semibold tabular-nums text-[#1e3a8a] dark:text-blue-300">{{ number_format($organizationSchools) }}</dd>
                     </a>
                 @elseif ($showCampuses)
-                    <div id="organization-campuses" class="flex min-h-11 select-none flex-col-reverse justify-end">
+                    <div id="organization-campuses" class="flex min-h-11 select-none flex-col-reverse justify-end rounded-lg border border-t-4 border-t-[#1e3a8a] bg-card p-4 text-center shadow-sm">
                         <dt class="truncate text-sm text-muted-foreground">Campuses</dt>
-                        <dd class="text-2xl font-semibold tabular-nums">{{ number_format($organizationSchools) }}</dd>
+                        <dd class="text-2xl font-semibold tabular-nums text-[#1e3a8a] dark:text-blue-300">{{ number_format($organizationSchools) }}</dd>
                     </div>
                 @endif
                 @foreach ($visibleSnapshotStats as $stat)
-                    <a href="{{ $stat['href'] }}" class="group flex min-h-11 select-none flex-col-reverse justify-end">
+                    @php
+                        $accent = ['border-t-[#1e3a8a]', 'border-t-[#16a34a]', 'border-t-[#f59e0b]'][$loop->index % 3];
+                        $accentText = ['text-[#1e3a8a] dark:text-blue-300', 'text-[#15803d] dark:text-green-400', 'text-[#b45309] dark:text-amber-400'][$loop->index % 3];
+                    @endphp
+                    <a href="{{ $stat['href'] }}" class="group flex min-h-11 select-none flex-col-reverse justify-end rounded-lg border border-t-4 {{ $accent }} bg-card p-4 text-center shadow-sm">
                         <dt class="truncate text-sm text-muted-foreground group-hover:text-foreground">{{ $stat['label'] }}</dt>
-                        <dd class="text-2xl font-semibold tabular-nums">{{ number_format($stat['value']) }}</dd>
+                        <dd class="text-2xl font-semibold tabular-nums {{ $accentText }}">{{ number_format($stat['value']) }}</dd>
                     </a>
                 @endforeach
             </dl>
