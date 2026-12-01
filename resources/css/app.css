@@ -4,6 +4,75 @@
 @source "../../resources/**/*.blade.php";
 @source "../../app/**/*.php";
 
+/* Brand palette shared with the Bright Primary School system: navy primary,
+   blue accent, grey page background and a dark slate sidebar.
+   --primary stays a light tint and --primary-foreground the readable navy,
+   because views use text-primary-foreground as accent text. */
+:root {
+    --background: 216 33% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 214 95% 93%;
+    --primary-foreground: 224 64% 33%;
+    --secondary: 220 14% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 9% 40%;
+    --accent: 214 95% 95%;
+    --accent-foreground: 224 64% 33%;
+    --border: 220 13% 88%;
+    --input: 220 13% 80%;
+    --sidebar-background: 221 39% 11%;
+    --sidebar-foreground: 218 11% 65%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 28% 17%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 215 28% 17%;
+    --sidebar-ring: 217 91% 60%;
+}
+
+.dark {
+    --background: 222 47% 7%;
+    --card: 222 40% 10%;
+    --popover: 222 40% 10%;
+    --primary: 224 50% 22%;
+    --primary-foreground: 213 94% 78%;
+    --accent: 224 40% 18%;
+    --accent-foreground: 213 94% 78%;
+    --border: 217 25% 18%;
+    --input: 217 25% 18%;
+    --sidebar-background: 222 47% 5%;
+    --sidebar-ring: 217 91% 60%;
+}
+
+/* Solid navy buttons with white text, as in the Bright Primary School system.
+   Kept outside layers to override Tailwind utilities. */
+[data-slot="button"].bg-primary {
+    background-color: #1e3a8a;
+    color: #fff;
+}
+
+[data-slot="button"].bg-primary:hover {
+    background-color: #1e40af;
+}
+
+.dark [data-slot="button"].bg-primary {
+    background-color: #2563eb;
+}
+
+.dark [data-slot="button"].bg-primary:hover {
+    background-color: #3b82f6;
+}
+
+/* Sidebar entries mark the current page with a blue left border. */
+[data-sidebar="menu-button"][data-active="true"] {
+    box-shadow: inset 4px 0 0 #3b82f6;
+}
+
 /* Keep x-cloak hidden before Alpine starts, independently of April UI. */
 [x-cloak] {
     display: none !important;
